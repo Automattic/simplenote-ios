@@ -41,6 +41,8 @@ lane :upload_to_app_store_connect do |beta_release:, skip_prechecks: false, crea
   )
   UI.user_error!("Could not find dSYM at #{dsym_path}!") unless File.exist?(dsym_path)
 
+  sh('scan_shipped_secrets', '--baseline', File.join(PROJECT_ROOT_FOLDER, 'Scripts/secret-scan/baseline.yml'), XCARCHIVE_ZIP_PATH, ipa_path)
+
   UI.important("Uploading ipa at #{ipa_path} to TestFlight...")
   upload_to_testflight(
     ipa: ipa_path,
