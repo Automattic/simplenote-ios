@@ -1,4 +1,6 @@
 # Each approval needs a reviewed detector, digest and reason for shipping the value.
+#
+# See p2XJRt-483-p2
 
 - detector: BareHexKey
   digest: d8c81b436461f650
