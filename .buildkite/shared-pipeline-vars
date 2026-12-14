@@ -5,7 +5,7 @@
 
 # The ~> modifier is not currently used, but we check for it just in case
 XCODE_VERSION=$(sed -E 's/^~> ?//' .xcode-version)
-export CI_TOOLKIT_PLUGIN_VERSION="f4c0c45eba2dd634e6ec1f151c5c682297518941"
+export CI_TOOLKIT_PLUGIN_VERSION="480fcaf29eb4a580258ee47f245947188470f0f1"
 
 export IMAGE_ID="xcode-$XCODE_VERSION"
 export CI_TOOLKIT_PLUGIN="automattic/a8c-ci-toolkit#$CI_TOOLKIT_PLUGIN_VERSION"
