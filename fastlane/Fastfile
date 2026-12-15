@@ -288,8 +288,7 @@ lane :update_certs_and_profiles_app_store do |readonly: true|
     team_id: TEAM_ID_APP_STORE_CONNECT,
     readonly: readonly,
     app_identifiers: simplenote_app_identifiers,
-    api_key: readonly ? nil : app_store_connect_api_key,
-    template_name: 'NotationalFlow Keychain Access (Distribution)'
+    api_key: readonly ? nil : app_store_connect_api_key
   )
 end
 
@@ -308,8 +307,7 @@ def update_code_signing_enterprise(readonly:, app_identifiers:)
   )
 end
 
-# rubocop:disable Metrics/ParameterLists
-def update_code_signing(type:, team_id:, readonly:, app_identifiers:, api_key: nil, template_name: nil)
+def update_code_signing(type:, team_id:, readonly:, app_identifiers:, api_key: nil)
   # NOTE: It might be necessary to add `force: true` alongside `readonly: true` in order to regenerate some provisioning profiles.
   # If this turns out to be a hard requirement, we should consider updating the method with logic to toggle the two settings based on whether we're fetching or renewing.
 
@@ -328,11 +326,9 @@ def update_code_signing(type:, team_id:, readonly:, app_identifiers:, api_key: n
     team_id: team_id,
     readonly: readonly,
     app_identifier: app_identifiers,
-    api_key: api_key,
-    template_name: template_name
+    api_key: api_key
   )
 end
-# rubocop:enable Metrics/ParameterLists
 
 # Compiles the array of bundle identifiers for the different targets that
 # make up the Simplenote app, to be used as the `app_identifier` parameter
