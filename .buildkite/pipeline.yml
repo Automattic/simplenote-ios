@@ -12,6 +12,13 @@ env:
 # This is the default pipeline – it will build and test the app
 steps:
 
+  # DO NOT MERGE: validation-only step for the shipped-secrets scan.
+  - label: ":lock: Validate shipped-secrets scan on an App Store build"
+    command: ".buildkite/commands/validate-shipped-secrets-scan.sh"
+    plugins: [$CI_TOOLKIT_PLUGIN]
+    artifact_paths:
+      - "validation/*.log"
+
   #################
   # Run Unit Tests
   #################
