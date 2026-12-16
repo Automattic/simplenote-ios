@@ -1,2 +1,14 @@
 # Each approval needs a reviewed detector, digest and reason for shipping the value.
-[]
+#
+# See p2XJRt-483-p2
+
+- detector: BareHexKey
+  digest: d8c81b436461f650
+  reason: >-
+    Simperium API key.
+    It identifies the app to Simperium and authorizes nothing without a user's token, and Simperium can revoke it.
+- detector: URLWithCredentials
+  digest: 54ac3948b6cf6627
+  reason: >-
+    Sentry DSN.
+    Public by design, it can only submit events.
