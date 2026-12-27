@@ -22,7 +22,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 #pragma mark - Tags
 
-- (void)editTag:(Tag *)tag title:(NSString *)newTitle;
+- (BOOL)editTag:(Tag *)tag title:(NSString *)newTitle;
 - (BOOL)removeTagName:(NSString *)tagName;
 - (BOOL)removeTag:(Tag *)tag;
 - (Tag *)createTagFromString:(NSString *)tagName;

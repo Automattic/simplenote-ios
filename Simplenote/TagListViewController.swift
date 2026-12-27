@@ -667,12 +667,10 @@ extension TagListViewController: UITextFieldDelegate {
         let originalTagName = renameTag.name
         let newTagName = textField.text ?? ""
 
-        // see if tag already exists, if not rename. If it does, revert back to original name
-        let shouldRenameTag = !SPObjectManager.shared().tagExists(newTagName)
+        // If the new name can't be used (it's empty, an email address or already taken), revert back to original name
+        let didRenameTag = SPObjectManager.shared().editTag(renameTag, title: newTagName)
 
-        if shouldRenameTag {
-            SPObjectManager.shared().editTag(renameTag, title: newTagName)
-
+        if didRenameTag {
             let appDelegate = SPAppDelegate.shared()
             if appDelegate.selectedTag == originalTagName {
                 appDelegate.selectedTag = newTagName

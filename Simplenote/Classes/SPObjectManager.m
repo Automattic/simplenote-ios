@@ -72,10 +72,13 @@
     return nil;
 }
 
-- (void)editTag:(Tag *)tag title:(NSString *)newTitle
+- (BOOL)editTag:(Tag *)tag title:(NSString *)newTitle
 {
-    [self createTagFromString:newTitle atIndex:[self indexOfTag:tag]];
-    
+    // Empty names, email addresses and duplicates are rejected: leave the original tag and its notes alone
+    if (![self createTagFromString:newTitle atIndex:[self indexOfTag:tag]]) {
+        return NO;
+    }
+
 	// Brute force renaming of all notes with this tag
     NSArray *notes = [self notesWithTag:tag];
 	for (Note *note in notes) {
@@ -91,6 +94,8 @@
     [managedObjectContext deleteObject:tag];
     
     [self save];
+
+    return YES;
 }
 
 - (BOOL)removeTagName:(NSString *)tagName
