@@ -293,17 +293,22 @@ lane :update_certs_and_profiles_app_store do |readonly: true|
 end
 
 def update_code_signing_enterprise(readonly:, app_identifiers:)
-  # The Enterprise account APIs do not support authentication via API key.
-  # If we want to modify data (readonly = false) we need to authenticate manually.
-  prompt_user_for_app_store_connect_credentials unless readonly
-
   update_code_signing(
     type: 'enterprise',
     # Enterprise builds belong to the "internal" team
     team_id: TEAM_ID_ENTERPRISE,
     readonly: readonly,
     app_identifiers: app_identifiers,
-    api_key: nil
+    api_key: readonly ? nil : enterprise_app_store_connect_api_key
+  )
+end
+
+def enterprise_app_store_connect_api_key
+  app_store_connect_api_key(
+    key_id: EnvManager.get_required_env!('APP_STORE_CONNECT_API_KEY_KEY_ID_ENTERPRISE'),
+    issuer_id: EnvManager.get_required_env!('APP_STORE_CONNECT_API_KEY_ISSUER_ID_ENTERPRISE'),
+    key_content: EnvManager.get_required_env!('APP_STORE_CONNECT_API_KEY_KEY_ENTERPRISE'),
+    in_house: true
   )
 end
 
@@ -352,17 +357,6 @@ def simplenote_provisioning_profiles(root_bundle_id: APP_STORE_BUNDLE_IDENTIFIER
   # simplenote_app_identifiers(root_bundle_id: root_bundle_id)
   [root_bundle_id, "#{root_bundle_id}.Share", "#{root_bundle_id}.Intents"]
     .to_h { |key| [key, "match #{match_type} #{key}"] }
-end
-
-def prompt_user_for_app_store_connect_credentials
-  require 'credentials_manager'
-
-  # If Fastlane cannot instantiate a user, it will ask the caller for the email.
-  # Once we have it, we can set it as `FASTLANE_USER` in the environment (which has lifecycle limited to this call) so that the next commands will
-  # already have access to it.
-  # Note that if the user is already available to `AccountManager`, setting it in the environment is redundant, but Fastlane doesn't provide a way
-  # to check it so we have to do it anyway.
-  ENV['FASTLANE_USER'] = CredentialsManager::AccountManager.new.user
 end
 
 ########################################################################
