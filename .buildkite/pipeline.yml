@@ -47,11 +47,7 @@ steps:
   - group: "🛠 Prototype Build"
     if: "build.pull_request.id != null || build.pull_request.draft"
     steps:
-      - input: "Deploy Prototype Build?"
-        prompt: "Share a Prototype Build via Firebase App Distribution?"
-        key: prototype_triggered
       - label: "🛠 Prototype Build"
-        depends_on: prototype_triggered
         command: ".buildkite/commands/build-prototype.sh"
         plugins: [$CI_TOOLKIT_PLUGIN]
         artifact_paths:
